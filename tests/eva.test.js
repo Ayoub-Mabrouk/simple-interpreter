@@ -82,6 +82,52 @@ assert.strictEqual(eva.eval('x'),4);
 assert.strictEqual(eva.eval('VERSION'),'0.1');
 assert.strictEqual(eva.eval(['var','x','true']),true);
 
+assert.strictEqual(
+    eva.eval(['begin',
+        ['var','x',3],
+        ['var','y',2],
+        ['+',['*','x','y'],6]
+    ]), 12, 'Should evaluate begin block and return last expression');
+
+// Test nested blocks with same variable name (variable shadowing)
+console.log('Testing nested blocks...');
+assert.strictEqual(
+    eva.eval(['begin',
+        ['var','x',10],
+        ['begin',
+            ['var','x',20],
+            'x'
+        ]
+    ]), 20, 'Should use inner variable x (shadowing) in nested block');
+assert.strictEqual(
+    eva.eval(['begin',
+        ['var','x',5],
+        ['begin',
+            ['var','x',15],
+            ['+','x',1]
+        ],
+        'x'
+    ]), 5, 'Should restore outer variable x after nested block');
+
+// Test accessing outer scope variable from inner block
+assert.strictEqual(
+    eva.eval(['begin',
+        ['var','x',10],
+        ['begin',
+            'x'  // Access outer x (not defined in inner scope)
+        ]
+    ]), 10, 'Should access outer variable x from inner block via parent lookup');
+
+assert.strictEqual(
+    eva.eval(['begin',
+        ['var','a',5],
+        ['var','b',3],
+        ['begin',
+            ['var','c',2],
+            ['+',['*','a','b'],'c']  // Access outer a, b and inner c
+        ]
+    ]), 17, 'Should access multiple outer variables (a=5, b=3) and inner variable (c=2)');
+
 // Test for undefined variable
 console.log('Testing variable errors...');
 assert.throws(
@@ -94,10 +140,10 @@ assert.throws(
 );
 
 assert.throws(
-    () => eva.eval('y'),
+    () => eva.eval('undefinedY'),
     (error) => {
         return error instanceof ReferenceError && 
-               error.message === 'Variable y is not defined';
+               error.message === 'Variable undefinedY is not defined';
     },
     'Should throw ReferenceError when accessing undefined variable'
 );
