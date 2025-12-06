@@ -11,5 +11,8 @@ assert.strictEqual(eva.eval('"hello"'), 'hello');
 assert.strictEqual(eva.eval('"world"'), 'world');
 assert.strictEqual(eva.eval(['+', 1, 1]), 2);
 assert.strictEqual(eva.eval(['+', 5, 3]), 8);
+assert.strictEqual(eva.eval(['-', 5, 3]), 2);
+assert.strictEqual(eva.eval(['*', 2, 3]), 6);
+assert.strictEqual(eva.eval(['/', 10, 2]), 5);
 
 console.log('All tests passed!');
