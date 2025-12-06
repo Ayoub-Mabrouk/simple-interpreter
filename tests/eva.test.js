@@ -9,5 +9,7 @@ assert.strictEqual(eva.eval(0), 0);
 assert.strictEqual(eva.eval(-5), -5);
 assert.strictEqual(eva.eval('"hello"'), 'hello');
 assert.strictEqual(eva.eval('"world"'), 'world');
+assert.strictEqual(eva.eval(['+', 1, 1]), 2);
+assert.strictEqual(eva.eval(['+', 5, 3]), 8);
 
 console.log('All tests passed!');

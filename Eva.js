@@ -8,6 +8,9 @@ class Eva {
         if (isString(expression)) {
             return expression.slice(1, -1);
         }
+        if (Array.isArray(expression) && expression[0] === '+') {
+            return this.eval(expression[1]) + this.eval(expression[2]);
+        }
     }
 }
 
