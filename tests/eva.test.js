@@ -69,6 +69,31 @@ assert.strictEqual(eva.eval(['+', ['+', ['+', 1, 1], 1], 1]), 4, 'Should evaluat
 assert.strictEqual(eva.eval(['*', ['*', ['*', 2, 2], 2], 2]), 16, 'Should evaluate triple nested multiplication');
 assert.strictEqual(eva.eval(['+', ['*', 2, ['+', 3, 1]], 5]), 13, 'Should evaluate complex nested expression');
 
+// Test for var
+console.log('Testing variables...');
+assert.strictEqual(eva.eval(['var','x',4]),4);
+assert.strictEqual(eva.eval('x'),4);
+
+// Test for undefined variable
+console.log('Testing variable errors...');
+assert.throws(
+    () => eva.eval('undefinedVar'),
+    (error) => {
+        return error instanceof ReferenceError && 
+               error.message === 'Variable undefinedVar is not defined';
+    },
+    'Should throw ReferenceError for undefined variable'
+);
+
+assert.throws(
+    () => eva.eval('y'),
+    (error) => {
+        return error instanceof ReferenceError && 
+               error.message === 'Variable y is not defined';
+    },
+    'Should throw ReferenceError when accessing undefined variable'
+);
+
 // Test error cases
 console.log('Testing error cases...');
 assert.throws(
