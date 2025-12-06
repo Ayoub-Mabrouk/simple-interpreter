@@ -1,7 +1,13 @@
 const assert = require('assert');
 const Eva = require('../Eva');
+const Environment = require('../Environment');
 
-const eva = new Eva();
+const eva = new Eva(new Environment({
+    null:null,
+    true:true,
+    false:false,
+    VERSION:'0.1'
+}));
 
 // Test primitive values
 console.log('Testing primitive values...');
@@ -73,6 +79,8 @@ assert.strictEqual(eva.eval(['+', ['*', 2, ['+', 3, 1]], 5]), 13, 'Should evalua
 console.log('Testing variables...');
 assert.strictEqual(eva.eval(['var','x',4]),4);
 assert.strictEqual(eva.eval('x'),4);
+assert.strictEqual(eva.eval('VERSION'),'0.1');
+assert.strictEqual(eva.eval(['var','x','true']),true);
 
 // Test for undefined variable
 console.log('Testing variable errors...');
