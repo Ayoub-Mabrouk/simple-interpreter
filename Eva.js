@@ -1,7 +1,10 @@
-const { isNumber, isString } = require('./utils/helpers');
-
+const { isNumber, isString, isVariableName } = require('./utils/helpers');
+const Environment = require('./Environment');
 class Eva {
-    eval(expression) {
+    constructor(global = new Environment()){
+        this.global = global;
+    }
+    eval(expression, env = this.global) {
         // Handle primitive values
         if (isNumber(expression)) {
             return expression;
@@ -9,6 +12,10 @@ class Eva {
         
         if (isString(expression)) {
             return expression.slice(1, -1);
+        }
+        
+        if(isVariableName(expression)){
+            return env.lookUp(expression);
         }
         
         // Handle expressions (arrays)
@@ -35,6 +42,11 @@ class Eva {
             const left = this.eval(operands[0]);
             const right = this.eval(operands[1]);
             return binaryOperators[operator](left, right);
+        }
+        
+        if(expression[0]==='var'){
+            const [_,name,value] = expression;
+            return env.define(name,value);
         }
         
         throw new Error(`Unimplemented operator: ${operator}`);
