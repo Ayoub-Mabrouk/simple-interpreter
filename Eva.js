@@ -46,7 +46,7 @@ class Eva {
         
         if(expression[0]==='var'){
             const [_,name,value] = expression;
-            return env.define(name,value);
+            return env.define(name,this.eval(value));
         }
         
         throw new Error(`Unimplemented operator: ${operator}`);
